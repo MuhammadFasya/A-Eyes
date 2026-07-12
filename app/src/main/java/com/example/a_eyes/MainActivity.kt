@@ -203,7 +203,7 @@ class MainActivity : AppCompatActivity(), TextToSpeech.OnInitListener {
                             val now = System.currentTimeMillis()
 
                             runOnUiThread {
-                                overlayView.setResults(results)
+                                overlayView.setResults(results, 640f, 640f)
 
                                 if (results.isNotEmpty()) {
                                     lastDetectionTime = now
