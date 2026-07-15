@@ -1,6 +1,6 @@
-# 👁️ A-Eyes — Indonesian Currency Detector
+# A-Eyes — Indonesian Currency Detector
 
-**A-Eyes** is an Android app that uses real-time camera detection to identify Indonesian Rupiah banknotes. Built with accessibility in mind, it provides **voice feedback (TTS)** and **haptic vibration** so visually impaired users can identify currency denominations independently.
+A-Eyes is an Android application that uses real-time object detection to identify Indonesian Rupiah banknotes through the device camera. Designed with accessibility as a priority, the app provides voice feedback (Text-to-Speech) and haptic vibration so that visually impaired users can independently identify currency denominations.
 
 <p align="center">
   <img src="https://img.shields.io/badge/Platform-Android-3DDC84?logo=android&logoColor=white" />
@@ -11,93 +11,92 @@
 
 ---
 
-## 📥 Download
+## Download
 
-👉 **[Download APK (v1.0)](A-Eyes-v1.0.apk)** — click to download, then install on your Android device.
+**[Download APK (v1.0)](A-Eyes-v1.0.apk)** — Install directly on any Android device running API 24+.
 
-> **Note:** You may need to enable "Install from Unknown Sources" in your device settings to install the APK.
-
----
-
-## ✨ Features
-
-- 🔍 **Real-time currency detection** using YOLOv8 (INT8 quantized TFLite model)
-- 🗣️ **Text-to-Speech** announces detected currency in Indonesian
-- 📳 **Haptic feedback** on detection for tactile confirmation
-- 🎯 **Bounding boxes** with confidence scores drawn on camera preview
-- ⚡ **Inference time display** for performance monitoring
-- 🎨 **Color-coded labels** for each denomination
-- 📱 **Portrait-locked** for consistent user experience
-
-## 💰 Supported Denominations
-
-| Label | Currency |
-|-------|----------|
-| 1k    | Rp 1.000 |
-| 2k    | Rp 2.000 |
-| 5k    | Rp 5.000 |
-| 10k   | Rp 10.000 |
-| 20k   | Rp 20.000 |
-| 50k   | Rp 50.000 |
-| 100k  | Rp 100.000 |
+> You may need to enable *Install from Unknown Sources* in your device settings.
 
 ---
 
-## 🏗️ Tech Stack
+## Features
 
-| Component | Technology |
-|-----------|-----------|
-| Language  | Kotlin |
-| UI        | Android Views + Custom Canvas Overlay |
-| Camera    | CameraX |
-| ML Model  | YOLOv8 (INT8 quantized TFLite) |
-| Inference | TensorFlow Lite (CPU, 4 threads) |
-| TTS       | Android TextToSpeech (Indonesian) |
+- **Real-time detection** — YOLOv8 model (INT8 quantized TFLite) runs inference on live camera frames
+- **Voice announcements** — Detected denominations are spoken aloud in Indonesian via Android TTS
+- **Haptic confirmation** — Short vibration pattern on each new detection
+- **Visual overlay** — Bounding boxes with confidence scores and color-coded labels drawn on the camera preview
+- **Performance monitoring** — On-screen inference time indicator with color-coded speed feedback
+
+## Supported Denominations
+
+| Label | Denomination |
+|-------|-------------|
+| 1k    | Rp 1.000    |
+| 2k    | Rp 2.000    |
+| 5k    | Rp 5.000    |
+| 10k   | Rp 10.000   |
+| 20k   | Rp 20.000   |
+| 50k   | Rp 50.000   |
+| 100k  | Rp 100.000  |
 
 ---
 
-## 🚀 Build from Source
+## Technology Stack
+
+| Component      | Technology                             |
+|----------------|----------------------------------------|
+| Language       | Kotlin                                 |
+| UI             | Android Views, Custom Canvas Overlay   |
+| Camera         | CameraX                                |
+| ML Model       | YOLOv8 (INT8 quantized TFLite)         |
+| Inference      | TensorFlow Lite — CPU, 4 threads       |
+| Accessibility  | Android TextToSpeech (Indonesian)      |
+
+---
+
+## Build from Source
 
 ### Prerequisites
-- Android Studio (Hedgehog or newer)
+
+- Android Studio Hedgehog (2023.1) or newer
 - JDK 17
 - Android SDK 34
 
 ### Steps
 
-1. **Clone the repository:**
+1. Clone the repository:
    ```bash
    git clone https://github.com/MuhammadFasya/A-Eyes.git
    cd A-Eyes
    ```
 
-2. **Open in Android Studio** and let Gradle sync.
+2. Open the project in Android Studio and allow Gradle to sync.
 
-3. **Build the APK:**
+3. Build the debug APK:
    ```bash
    ./gradlew assembleDebug
    ```
-   The APK will be at `app/build/outputs/apk/debug/app-debug.apk`.
+   Output: `app/build/outputs/apk/debug/app-debug.apk`
 
-4. **Install on device:**
+4. Install on a connected device:
    ```bash
    adb install app/build/outputs/apk/debug/app-debug.apk
    ```
 
 ---
 
-## 📂 Project Structure
+## Project Structure
 
 ```
 A-Eyes/
 ├── app/src/main/
 │   ├── java/com/example/a_eyes/
-│   │   ├── MainActivity.kt        # Camera, TTS, haptics, detection loop
-│   │   ├── OverlayView.kt         # Custom view for bounding boxes & badges
-│   │   └── Yolov8Detector.kt      # TFLite YOLOv8 inference engine
+│   │   ├── MainActivity.kt        # Camera lifecycle, TTS, haptics, detection loop
+│   │   ├── OverlayView.kt         # Custom view for bounding boxes and info badges
+│   │   └── Yolov8Detector.kt      # TFLite inference engine with pre/post-processing
 │   ├── assets/
-│   │   ├── best_int8.tflite        # Quantized YOLOv8 model
-│   │   └── labels.txt              # Class labels
+│   │   ├── best_int8.tflite        # Quantized YOLOv8 detection model
+│   │   └── labels.txt              # Class label definitions
 │   └── res/layout/
 │       └── activity_main.xml       # Camera preview + overlay layout
 └── README.md
@@ -105,12 +104,10 @@ A-Eyes/
 
 ---
 
-## 📝 License
+## License
 
-This project is open source. Feel free to use, modify, and distribute.
+This project is open source. You are free to use, modify, and distribute it.
 
----
+## Contributing
 
-## 🤝 Contributing
-
-Contributions are welcome! Feel free to open issues or submit pull requests.
+Contributions are welcome. Please open an issue or submit a pull request.
