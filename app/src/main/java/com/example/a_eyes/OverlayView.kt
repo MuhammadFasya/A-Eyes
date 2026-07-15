@@ -265,7 +265,9 @@ class OverlayView(context: Context, attrs: AttributeSet?) : View(context, attrs)
         val badgeWidth = maxTextW + paddingH * 2
         val badgeHeight = 90f + paddingV * 2
 
-        badgeRect.set(margin, margin, margin + badgeWidth, margin + badgeHeight)
+        // Position at top-right to avoid overlapping with detection label badges
+        val viewW = width.toFloat()
+        badgeRect.set(viewW - margin - badgeWidth, margin, viewW - margin, margin + badgeHeight)
 
         // Background
         canvas.drawRoundRect(badgeRect, 12f, 12f, badgeBgPaint)

@@ -1,5 +1,6 @@
 # Built application files
 *.apk
+!A-Eyes-v1.0.apk
 *.aar
 *.ap_
 *.aab
